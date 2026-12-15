@@ -16,6 +16,13 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+          cache: 'gradle'
+
+      - name: Cache Debug Keystore
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: peanuts-debug-keystore-v1
 
       - name: Install Android NDK & CMake
         run: |
