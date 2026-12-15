@@ -18,4 +18,9 @@
     <string name="cheats_refused">Not imported: %1$s</string>
     <string name="cheats_zip_done">Imported %1$d cheat files and the cheat switches.</string>
     <string name="cheats_exported">Cheats exported.</string>
+    <string name="pref_language">Language</string>
+    <string name="lang_system">Follow system</string>
+    <string name="lang_zh_cn">简体中文</string>
+    <string name="lang_en">English</string>
+    <string name="btn_cancel">Cancel</string>
 </resources>
