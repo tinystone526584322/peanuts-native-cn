@@ -4,6 +4,10 @@ import android.app.Application;
 
 /** Runs first in every process of the app (the launcher, :game, :pack, :readiness, :selftest): a .nup picked in place opens there as any .nup (PickedNup) */
 public final class NxApp extends Application {
+    @Override protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(dev.peanuts.ui.LocaleHelper.wrap(base));
+    }
+
     @Override public void onCreate() {
         super.onCreate();
         PathUtil.app = this;   // a picked folder on an SD card or USB drive: its mount from StorageManager (PathUtil.listedMount)
