@@ -1,56 +1,163 @@
-package dev.peanuts.ui;
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="not_supported_yet">Not Supported Yet</string> <!-- PEANUTS: the shared library and Prepare label -->
+    <!-- Cheats (a game whose profile has cheat files: Game settings › Game options, its Cheat files sheet, and the in-game panel's General tab; Cheats.java, CheatsUi.java) -->
+    <string name="cheats_title">Cheats</string>
+    <string name="cheats_caution">Cheated values are stored when the game saves.</string>
+    <string name="cheats_on">Cheat list in the in-game panel (General). Cheated values are stored when the game saves</string>
+    <string name="cheats_off">No cheats</string>
+    <string name="cheats_files_title">Cheat files</string>
+    <string name="cheats_files_note">The game\'s own file, and Atmosphère-format files you import for this game\'s build</string>
+    <string name="cheats_shipped">%1$s (comes with the app)</string>
+    <string name="cheats_shipped_missing">The game\'s own file: Prepare again to add it to this game\'s pack</string>
+    <string name="cheats_import_file">Import cheat file…</string>
+    <string name="cheats_export">Export cheats…</string>
+    <string name="cheats_import_zip">Import cheats…</string>
+    <string name="cheats_remove">Remove</string>
+    <string name="cheats_imported">Imported %1$s. Its cheats are listed in the in-game panel from the next start.</string>
+    <string name="cheats_refused">Not imported: %1$s</string>
+    <string name="cheats_zip_done">Imported %1$d cheat files and the cheat switches.</string>
+    <string name="cheats_exported">Cheats exported.</string>
 
-import android.content.Context;
-import android.content.res.Configuration;
-import android.os.LocaleList;
+    <!-- Language switcher -->
+    <string name="pref_language">Language</string>
+    <string name="lang_system">Follow system</string>
+    <string name="lang_zh_cn">简体中文</string>
+    <string name="lang_en">English</string>
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.Locale;
+    <!-- Common buttons & status -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_done">Done</string>
+    <string name="btn_remove">Remove</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_turn_on">Turn on</string>
+    <string name="btn_open_settings">Open settings</string>
+    <string name="btn_why">Why?</string>
+    <string name="status_checking">Checking…</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_on">On</string>
+    <string name="status_off">Off</string>
+    <string name="status_system">System</string>
+    <string name="status_default">Default</string>
+    <string name="status_game_own">The game\'s own</string>
 
-public final class LocaleHelper {
-    public static final String LANG_SYSTEM = "";
-    public static final String LANG_ZH_CN = "zh-CN";
-    public static final String LANG_EN = "en";
+    <!-- Home -->
+    <string name="home_faq">FAQ</string>
+    <string name="home_faq_desc">Questions and answers</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_settings_shortcut">Settings (X)</string>
+    <string name="empty_title">Add your game</string>
+    <string name="empty_desc">Pick your dump folder, the one with base/ (and updates/), or your game\'s .nup or .nsp file.</string>
+    <string name="empty_step1">1  Pick dump</string>
+    <string name="empty_step2">2  Prepare</string>
+    <string name="empty_step3">3  Play</string>
+    <string name="btn_add_game">Add game</string>
 
-    private static final String FILE_NAME = "app_lang.txt";
+    <!-- Settings sections -->
+    <string name="sec_updates">Updates</string>
+    <string name="sec_display">Display</string>
+    <string name="sec_controls">Controls</string>
+    <string name="sec_perf">Performance and picture</string>
+    <string name="sec_system">System</string>
+    <string name="sec_help">Help</string>
+    <string name="sec_about">About</string>
 
-    private LocaleHelper() {}
+    <!-- Settings items -->
+    <string name="set_check_updates">Check for updates</string>
+    <string name="set_qa">Questions and answers</string>
+    <string name="set_qa_desc">Building, playing, updating and what to try when something fails (opens the browser)</string>
+    <string name="set_overlay">Overlay</string>
+    <string name="set_controllers">Controllers</string>
+    <string name="set_onscreen_ctl">On-screen controller</string>
+    <string name="set_onscreen_ctl_desc">Layout, when it shows, size, opacity and vibration</string>
+    <string name="set_rotation">Screen rotation</string>
+    <string name="set_pad_panel">Controller: in-game panel</string>
+    <string name="set_pad_panel_title">Open the in-game panel with a controller</string>
+    <string name="set_resolution">Resolution</string>
+    <string name="set_game_res">Game resolution</string>
+    <string name="set_fps_cap">Frame rate cap</string>
+    <string name="set_fast_cores">Use fast cores</string>
+    <string name="set_fast_cores_desc">Keeps the busiest threads off the small cores</string>
+    <string name="set_upscaler">Upscaler</string>
+    <string name="set_fsr_sharp">FSR sharpness</string>
+    <string name="set_crt">CRT filter</string>
+    <string name="set_crt_bottom">CRT filter on the bottom screen</string>
+    <string name="set_crt_bottom_desc">The same look on a game\'s companion screen</string>
+    <string name="set_drs">Dynamic resolution</string>
+    <string name="set_frame_gen">Frame generation</string>
+    <string name="set_game_override_hint">A game\'s own settings (tap its tile) override these.</string>
+    <string name="set_gpu_driver">GPU driver</string>
+    <string name="set_time_of_day">Time of day</string>
+    <string name="set_users">Users</string>
+    <string name="set_advanced">Advanced</string>
+    <string name="set_advanced_auto">Search every switch; each starts at Auto</string>
+    <string name="set_advanced_count">%1$d set</string>
+    <string name="set_folders">Folders</string>
+    <string name="set_folders_desc">Game, pack and save folders</string>
+    <string name="set_storage">Storage</string>
+    <string name="set_storage_desc">Remove leftovers and old files; never saves</string>
+    <string name="set_keep_screen">Keep the screen on while preparing</string>
+    <string name="set_keep_screen_desc">While Home shows a game being prepared</string>
+    <string name="set_readiness">Readiness check</string>
+    <string name="set_readiness_desc">Can this phone run your games?</string>
+    <string name="set_selftest">Graphics self-test</string>
+    <string name="set_selftest_desc">Needs no game</string>
+    <string name="set_share_log">Share log</string>
+    <string name="set_share_log_desc">The newest log</string>
+    <string name="set_tester">Tester settings</string>
+    <string name="set_tester_on">Showing the rows made for testing: Advanced resolution, Upscaler and Dynamic resolution</string>
+    <string name="set_tester_off">Hidden: a game with Resolution choices shows just those</string>
+    <string name="set_adb">ADB control (debug)</string>
+    <string name="set_adb_desc">Lets adb commands add games, start Prepare and install GPU drivers. Off: only you, in the app</string>
+    <string name="set_adb_confirm_title">Turn ADB control on?</string>
+    <string name="set_adb_confirm_msg">While it is on, adb, and any other app on this phone, can add games, start Prepare and install or pick a GPU driver through Peanuts Native\'s launcher, without asking you. A GPU driver is code that runs inside the game. Turn it on only while you use adb, then off again.</string>
+    <string name="about_cracked">Peanuts cracked: %1$s</string>
+    <string name="about_games_in_app">Games in this app:</string>
 
-    public static String getLanguage(Context context) {
-        File f = new File(context.getFilesDir(), FILE_NAME);
-        if (!f.isFile()) return LANG_SYSTEM;
-        try (FileInputStream in = new FileInputStream(f)) {
-            byte[] buf = new byte[32];
-            int n = in.read(buf);
-            return n > 0 ? new String(buf, 0, n, StandardCharsets.UTF_8).trim() : LANG_SYSTEM;
-        } catch (Exception e) {
-            return LANG_SYSTEM;
-        }
-    }
+    <!-- Game Saves & Storage tabs -->
+    <string name="tab_backup_saves">Back up saves</string>
+    <string name="tab_restore_saves">Restore saves</string>
+    <string name="tab_restore_saves_desc">From a backup; the current save is backed up first</string>
+    <string name="tab_import_save">Import save</string>
+    <string name="tab_import_save_desc">A .zip or a save folder</string>
+    <string name="tab_delete_save">Delete save data</string>
+    <string name="tab_delete_save_desc">Backed up first; the game starts from the beginning</string>
+    <string name="tab_save_where">The save: %1$s</string>
+    <string name="tab_not_set">not set</string>
+    <string name="tab_sec_game_files">Game files</string>
+    <string name="tab_reading_files">Reading the game files…</string>
+    <string name="tab_sec_pack">Pack</string>
+    <string name="tab_prepare_again">Prepare again</string>
+    <string name="tab_prepare_again_desc">Remakes what does not fit</string>
+    <string name="tab_preparing">Preparing</string>
+    <string name="tab_preparing_desc">Forget the job or delete its files</string>
+    <string name="tab_export_pack">Export pack…</string>
+    <string name="tab_export_pack_desc">One .zip, into a folder you pick</string>
+    <string name="tab_import_pack">Import pack…</string>
+    <string name="tab_import_pack_desc">A .zip or a pack folder</string>
+    <string name="tab_sec_more">More</string>
+    <string name="tab_played">Played</string>
+    <string name="tab_add_shortcut">Add to home screen</string>
+    <string name="tab_add_shortcut_desc">A shortcut that starts this game</string>
+    <string name="tab_share_log">Share log…</string>
+    <string name="tab_share_log_desc">This game\'s newest run or build</string>
+    <string name="tab_remove_from_list">Remove from list</string>
 
-    public static void setLanguage(Context context, String langTag) {
-        File f = new File(context.getFilesDir(), FILE_NAME);
-        if (langTag == null || langTag.isEmpty()) {
-            f.delete();
-            return;
-        }
-        try (FileOutputStream out = new FileOutputStream(f)) {
-            out.write(langTag.getBytes(StandardCharsets.UTF_8));
-        } catch (Exception ignored) {}
-    }
+    <!-- Rotation & panel labels -->
+    <string name="rot_landscape">Landscape: the game window stays horizontal on a phone</string>
+    <string name="rot_landscape_fixed">Landscape (fixed): the game window keeps one landscape side and never flips</string>
+    <string name="rot_reverse_fixed">Reverse landscape (fixed): the game window keeps the other landscape side and never flips</string>
+    <string name="rot_auto">Automatic: the game follows the phone\'s rotation, portrait too</string>
+    <string name="pad_panel_touch_hint">%1$s. By touch: swipe in from the left edge, or the right edge for the quick menu, or Back</string>
 
-    public static Context wrap(Context base) {
-        String lang = getLanguage(base);
-        if (lang.isEmpty()) return base;
-
-        Locale locale = Locale.forLanguageTag(lang);
-        Locale.setDefault(locale);
-
-        Configuration config = new Configuration(base.getResources().getConfiguration());
-        config.setLocales(new LocaleList(locale));
-        return base.createConfigurationContext(config);
-    }
-}
+    <!-- Access & Add game dialogs -->
+    <string name="access_title">Allow file access</string>
+    <string name="access_msg">The app needs All files access to read your game dump. Allow it, then come back.</string>
+    <string name="add_game_title">Add game: your dump is…</string>
+    <string name="add_game_folder">A folder (with base/, and updates/ if any)</string>
+    <string name="add_game_nup">A .nup file, or an NSP Box .nsp file</string>
+    <string name="add_game_nup_here">A .nup or .nsp file (used where it is)</string>
+    <string name="add_game_folder_copy">A dump folder (copied into the app: a folder needs All files access to be read where it is)</string>
+    <string name="add_game_allow_access">Allow All files access</string>
+</resources>
