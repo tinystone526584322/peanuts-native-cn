@@ -17,9 +17,146 @@
     <string name="cheats_refused">未导入：%1$s</string>
     <string name="cheats_zip_done">已导入 %1$d 个金手指文件及开关状态。</string>
     <string name="cheats_exported">金手指已导出。</string>
+
+    <!-- 语言切换 -->
     <string name="pref_language">语言 / Language</string>
     <string name="lang_system">跟随系统</string>
     <string name="lang_zh_cn">简体中文</string>
     <string name="lang_en">English</string>
+
+    <!-- 通用按钮与状态 -->
+    <string name="btn_ok">确定</string>
     <string name="btn_cancel">取消</string>
+    <string name="btn_done">完成</string>
+    <string name="btn_remove">移除</string>
+    <string name="btn_delete">删除</string>
+    <string name="btn_turn_on">开启</string>
+    <string name="btn_open_settings">打开设置</string>
+    <string name="btn_why">为什么？</string>
+    <string name="status_checking">检查中…</string>
+    <string name="status_ready">就绪</string>
+    <string name="status_on">开启</string>
+    <string name="status_off">关闭</string>
+    <string name="status_system">系统默认</string>
+    <string name="status_default">默认</string>
+    <string name="status_game_own">游戏自带</string>
+
+    <!-- 主页 -->
+    <string name="home_faq">常见问题</string>
+    <string name="home_faq_desc">常见问题解答</string>
+    <string name="home_settings">设置</string>
+    <string name="home_settings_shortcut">设置 (X)</string>
+    <string name="empty_title">添加游戏</string>
+    <string name="empty_desc">请选择包含 base/（及 updates/）的游戏解包文件夹，或游戏的 .nup / .nsp 文件。</string>
+    <string name="empty_step1">1  选择游戏</string>
+    <string name="empty_step2">2  准备转译</string>
+    <string name="empty_step3">3  开始游玩</string>
+    <string name="btn_add_game">添加游戏</string>
+
+    <!-- 设置分组 -->
+    <string name="sec_updates">更新</string>
+    <string name="sec_display">显示</string>
+    <string name="sec_controls">控制</string>
+    <string name="sec_perf">性能与画面</string>
+    <string name="sec_system">系统</string>
+    <string name="sec_help">帮助</string>
+    <string name="sec_about">关于</string>
+
+    <!-- 设置项 -->
+    <string name="set_check_updates">检查更新</string>
+    <string name="set_qa">常见问题解答</string>
+    <string name="set_qa_desc">构建、游玩、更新及故障排查指南（将在浏览器中打开）</string>
+    <string name="set_overlay">性能浮窗</string>
+    <string name="set_controllers">手柄设置</string>
+    <string name="set_onscreen_ctl">虚拟按键</string>
+    <string name="set_onscreen_ctl_desc">布局、显示时机、大小、透明度与震动</string>
+    <string name="set_rotation">屏幕方向</string>
+    <string name="set_pad_panel">手柄呼出游戏内面板</string>
+    <string name="set_pad_panel_title">使用手柄打开游戏内面板</string>
+    <string name="set_resolution">分辨率</string>
+    <string name="set_game_res">游戏分辨率</string>
+    <string name="set_fps_cap">帧率上限</string>
+    <string name="set_fast_cores">优先使用大核</string>
+    <string name="set_fast_cores_desc">将高负载线程调度至大核运行</string>
+    <string name="set_upscaler">画面超分</string>
+    <string name="set_fsr_sharp">FSR 锐化</string>
+    <string name="set_crt">CRT 滤镜</string>
+    <string name="set_crt_bottom">副屏启用 CRT 滤镜</string>
+    <string name="set_crt_bottom_desc">在游戏的副屏伴侣上应用相同的滤镜效果</string>
+    <string name="set_drs">动态分辨率</string>
+    <string name="set_frame_gen">帧生成</string>
+    <string name="set_game_override_hint">单个游戏的独立设置（点击游戏卡片进入）会覆盖此处的全局设置。</string>
+    <string name="set_gpu_driver">GPU 驱动</string>
+    <string name="set_time_of_day">系统时间偏移</string>
+    <string name="set_users">用户档案</string>
+    <string name="set_advanced">高级设置</string>
+    <string name="set_advanced_auto">搜索所有底层开关，默认均为自动</string>
+    <string name="set_advanced_count">已设置 %1$d 项</string>
+    <string name="set_folders">文件夹路径</string>
+    <string name="set_folders_desc">游戏、构建包与存档目录</string>
+    <string name="set_storage">存储清理</string>
+    <string name="set_storage_desc">清理残留与旧文件（不会删除存档）</string>
+    <string name="set_keep_screen">准备转译时保持屏幕常亮</string>
+    <string name="set_keep_screen_desc">当主页正在执行游戏准备任务时生效</string>
+    <string name="set_readiness">兼容性检测</string>
+    <string name="set_readiness_desc">检测当前设备是否支持运行游戏</string>
+    <string name="set_selftest">图形自检</string>
+    <string name="set_selftest_desc">无需游戏文件即可测试</string>
+    <string name="set_share_log">分享日志</string>
+    <string name="set_share_log_desc">导出最新运行日志</string>
+    <string name="set_tester">测试者选项</string>
+    <string name="set_tester_on">已显示测试项：高级分辨率、画面超分与动态分辨率</string>
+    <string name="set_tester_off">已隐藏：仅显示游戏自带的分辨率预设</string>
+    <string name="set_adb">ADB 调试控制</string>
+    <string name="set_adb_desc">允许通过 adb 命令添加游戏、启动准备与安装驱动。关闭后仅限应用内手动操作</string>
+    <string name="set_adb_confirm_title">开启 ADB 调试控制？</string>
+    <string name="set_adb_confirm_msg">开启后，adb 或本机其他应用均可在不经确认的情况下通过启动器添加游戏、启动准备或安装/切换 GPU 驱动。建议仅在使用 adb 时临时开启，用完即关。</string>
+    <string name="about_cracked">已剥开花生：%1$s</string>
+    <string name="about_games_in_app">本版本内置支持的游戏：</string>
+
+    <!-- 游戏存档与存储标签页 -->
+    <string name="tab_backup_saves">备份存档</string>
+    <string name="tab_restore_saves">恢复存档</string>
+    <string name="tab_restore_saves_desc">从备份恢复（操作前会自动备份当前存档）</string>
+    <string name="tab_import_save">导入存档</string>
+    <string name="tab_import_save_desc">支持 .zip 压缩包或存档文件夹</string>
+    <string name="tab_delete_save">删除存档数据</string>
+    <string name="tab_delete_save_desc">删除前会自动备份，之后游戏将从头开始</string>
+    <string name="tab_save_where">存档路径：%1$s</string>
+    <string name="tab_not_set">未设置</string>
+    <string name="tab_sec_game_files">游戏文件</string>
+    <string name="tab_reading_files">正在读取游戏文件…</string>
+    <string name="tab_sec_pack">构建包</string>
+    <string name="tab_prepare_again">重新准备</string>
+    <string name="tab_prepare_again_desc">重新生成不匹配的构建文件</string>
+    <string name="tab_preparing">正在准备</string>
+    <string name="tab_preparing_desc">取消任务或清理其临时文件</string>
+    <string name="tab_export_pack">导出构建包…</string>
+    <string name="tab_export_pack_desc">打包为单个 .zip 导出到指定文件夹</string>
+    <string name="tab_import_pack">导入构建包…</string>
+    <string name="tab_import_pack_desc">支持 .zip 压缩包或构建包文件夹</string>
+    <string name="tab_sec_more">更多</string>
+    <string name="tab_played">游玩时长</string>
+    <string name="tab_add_shortcut">添加到主屏幕</string>
+    <string name="tab_add_shortcut_desc">创建直接启动此游戏的桌面快捷方式</string>
+    <string name="tab_share_log">分享日志…</string>
+    <string name="tab_share_log_desc">导出此游戏最新的运行或构建日志</string>
+    <string name="tab_remove_from_list">从列表中移除</string>
+
+    <!-- 旋转方向与面板提示 -->
+    <string name="rot_landscape">横屏：游戏画面始终保持横向显示</string>
+    <string name="rot_landscape_fixed">固定横屏：锁定单一横屏方向不翻转</string>
+    <string name="rot_reverse_fixed">固定反向横屏：锁定另一侧横屏方向不翻转</string>
+    <string name="rot_auto">自动旋转：跟随手机方向（支持竖屏）</string>
+    <string name="pad_panel_touch_hint">%1$s。触屏操作：从左侧边缘滑入、从右侧边缘滑入打开快捷菜单，或按返回键</string>
+
+    <!-- 权限与添加游戏弹窗 -->
+    <string name="access_title">授予文件访问权限</string>
+    <string name="access_msg">应用需要“所有文件访问权限”才能读取游戏文件。请授权后返回。</string>
+    <string name="add_game_title">添加游戏：请选择文件类型…</string>
+    <string name="add_game_folder">文件夹（包含 base/ 及可选的 updates/）</string>
+    <string name="add_game_nup">.nup 文件，或 NSP Box .nsp 文件</string>
+    <string name="add_game_nup_here">.nup 或 .nsp 文件（原地读取，不复制）</string>
+    <string name="add_game_folder_copy">解包文件夹（复制到应用内；原地读取需要所有文件权限）</string>
+    <string name="add_game_allow_access">授予所有文件访问权限</string>
 </resources>
