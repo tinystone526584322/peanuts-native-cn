@@ -1675,4 +1675,127 @@ public final class MainActivity extends Activity {
             if (display == android.view.Display.INVALID_DISPLAY || display == android.view.Display.DEFAULT_DISPLAY || !dev.peanuts.Screens.startOn(this, intent, display)) startActivity(intent);
             return;
         }
-        dev.peanuts.Screens.startGame(this, intent);   // PEANUTS: Swap screens falls back to
+        dev.peanuts.Screens.startGame(this, intent);   // PEANUTS: Swap screens falls back to the current display if Android refuses the other one (#131)
+    }
+
+    /** The overlay's master switch and its items (Overlay.rows); the main screen's switch follows the master switch */
+    private void overlayItems() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        Overlay.rows(this, box, null);
+        dev.peanuts.overlay.HudSettings.rows(this, box);   // PEANUTS: overlay style and preset
+        Ui.sheet(this, getString(R.string.set_overlay), box).setPositiveButton(getString(R.string.btn_done), null).setOnDismissListener(d -> refreshSettings()).show();
+    }
+
+    private String resLabel() { return Prefs.windowName(Prefs.window(this), true); }
+
+    /** Game resolution: the window size the host gives the game (DM_WINDOW), from the next start */
+    private void gameRes() {
+        int i = Math.max(0, java.util.Arrays.asList(Prefs.WINDOWS).indexOf(Prefs.window(this)));
+        new dev.peanuts.ui.Sheet(this).setTitle(getString(R.string.set_game_res)).setSingleChoiceItems(Prefs.WINDOW_NAMES, i, (d, w) -> { Prefs.window(this, Prefs.WINDOWS[w]); refreshSettings(); d.dismiss(); })
+                .setNegativeButton(getString(R.string.btn_cancel), null).show();
+    }
+
+    static String capLabel(int v) { return v < 0 ? "Default" : v == 0 ? "The game's own" : v + " fps"; }
+
+    private String capLabelLocal(int v) { return v < 0 ? getString(R.string.status_default) : v == 0 ? getString(R.string.status_game_own) : v + " fps"; }
+
+    /** The frame rate cap the next start uses (Prefs.fpsCap, DM_FPS_TARGET); the in-game panel changes it while the game runs */
+    private void fpsCap() {
+        int cur = Prefs.fpsCap(this), n = Prefs.FPS_CAPS.length;
+        String[] labels = new String[n + 1];
+        labels[0] = capLabelLocal(-1);
+        int checked = 0;
+        for (int k = 0; k < n; k++) {
+            int v = Prefs.FPS_CAPS[k];
+            labels[k + 1] = capLabelLocal(v);
+            if (v == cur) checked = k + 1;
+        }
+        new dev.peanuts.ui.Sheet(this).setTitle(getString(R.string.set_fps_cap))
+                .setSingleChoiceItems(labels, checked, (d, w) -> { Prefs.fpsCap(this, w == 0 ? -1 : Prefs.FPS_CAPS[w - 1]); refreshSettings(); d.dismiss(); })
+                .setNegativeButton(getString(R.string.btn_cancel), null).show();
+    }
+
+    /** Frame generation's settings and the Lossless.dll found (or a manual pick when it is in none of the known places) */
+    private void frameGen() {
+        dev.peanuts.ui.Sheet.Body box = new dev.peanuts.ui.Sheet.Body(this);
+        File dll = Lsfg.find(this);
+        Lsfg.rows(this, box, Lsfg.note + (dll != null ? "" : ". Put it in Documents/Emulation/bios or Switch2, or pick it."), null, () -> {});
+        box.group(Ui.small(this, "Ported from Eden (GPL-3.0-or-later). Lossless.dll is yours; it is never part of the app."));
+        Ui.sheet(this, getString(R.string.set_frame_gen), box).setPositiveButton(getString(R.string.btn_done), null).setOnDismissListener(d -> refreshSettings())
+                .setNeutralButton("Pick Lossless.dll", (d, w) -> {
+                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                    startActivityForResult(i, PICK_DLL);
+                }).show();
+    }
+
+    private void shareLog() { shareLog((String) null); }
+
+    /** The newest log of a game (titleId), or of any run (null) */
+    private void shareLog(String titleId) {
+        File log = LogProvider.newest(this, titleId);
+        if (log == null) { error(titleId == null ? "No log yet." : "No log of this game yet."); return; }
+        shareLog(log);
+    }
+
+    /** One log file */
+    void shareLog(File log) { shareLog(log, null); }
+
+    /** One log file, with its digest beside it when there is one (ExitWatch's notice: the log of the run that ended and LogDigest's text of it) */
+    void shareLog(File log, File digest) {
+        Uri uri = LogProvider.uri(log);
+        Intent send;
+        if (digest == null) send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, uri);
+        else {
+            Uri du = LogProvider.uri(digest);
+            send = new Intent(Intent.ACTION_SEND_MULTIPLE).setType("text/plain").putParcelableArrayListExtra(Intent.EXTRA_STREAM, new ArrayList<>(List.of(uri, du)));
+        }
+        send.putExtra(Intent.EXTRA_SUBJECT, "nxnative log " + log.getName());
+        ClipData clip = ClipData.newRawUri(log.getName(), uri);
+        if (digest != null) clip.addItem(new ClipData.Item(LogProvider.uri(digest)));
+        send.setClipData(clip);
+        send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        startActivity(Intent.createChooser(send, "Share " + log.getName()));
+    }
+
+    /** A web page (a rule's doc from ExitWatch's notice) in the phone's browser */
+    void openLink(String url) {
+        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
+        catch (android.content.ActivityNotFoundException e) { error("No app can open " + url); }
+    }
+
+    void error(String msg) { new dev.peanuts.ui.Sheet(this).setMessage(msg).setPositiveButton(getString(R.string.btn_ok), null).show(); }
+
+    private String padPanelLabel(int v) {
+        return getString(R.string.pad_panel_touch_hint, PadPanel.OPEN_NAMES[v]);   // PEANUTS: the in-game menus (InGamePanel)
+    }
+    /** By Prefs.ROTATION_NAMES' order */
+    private String rotationLabel(int r) {
+        return new String[] {getString(R.string.rot_landscape), getString(R.string.rot_landscape_fixed),
+                getString(R.string.rot_reverse_fixed), getString(R.string.rot_auto)}[r];
+    }
+    /** A default's choice in Settings (no "Default" entry: this is the default) */
+    private void pick(String title, String[] items, int cur, java.util.function.IntConsumer set) {
+        new dev.peanuts.ui.Sheet(this).setTitle(title).setSingleChoiceItems(items, cur, (d, w) -> { set.accept(w); refreshSettings(); d.dismiss(); }).setNegativeButton(getString(R.string.btn_cancel), null).show();
+    }
+
+    private String languageLabel(String tag) {
+        if (dev.peanuts.ui.LocaleHelper.LANG_ZH_CN.equals(tag)) return getString(R.string.lang_zh_cn);
+        if (dev.peanuts.ui.LocaleHelper.LANG_EN.equals(tag)) return getString(R.string.lang_en);
+        return getString(R.string.lang_system);
+    }
+
+    private void pickLanguage() {
+        String[] tags = { dev.peanuts.ui.LocaleHelper.LANG_SYSTEM, dev.peanuts.ui.LocaleHelper.LANG_ZH_CN, dev.peanuts.ui.LocaleHelper.LANG_EN };
+        String[] labels = { getString(R.string.lang_system), getString(R.string.lang_zh_cn), getString(R.string.lang_en) };
+        String cur = dev.peanuts.ui.LocaleHelper.getLanguage(this);
+        int checked = dev.peanuts.ui.LocaleHelper.LANG_ZH_CN.equals(cur) ? 1 : dev.peanuts.ui.LocaleHelper.LANG_EN.equals(cur) ? 2 : 0;
+        new dev.peanuts.ui.Sheet(this).setTitle(getString(R.string.pref_language))
+                .setSingleChoiceItems(labels, checked, (d, w) -> {
+                    dev.peanuts.ui.LocaleHelper.setLanguage(this, tags[w]);
+                    d.dismiss();
+                    recreate();
+                })
+                .setNegativeButton(getString(R.string.btn_cancel), null).show();
+    }
+}
