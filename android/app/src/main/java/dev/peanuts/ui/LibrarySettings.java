@@ -395,10 +395,10 @@ public final class LibrarySettings {
     /** The keys picker (Settings › Console › Keys, the first-run setup, the sheet's Add keys…) */
     public static void pickKeys(Activity a) {
         Sheet.Body box = new Sheet.Body(a);
-        box.text(KEYS_FIRMWARE_GUIDANCE);
-        PUi.sheet(a, "Firmware and keys", box)
-                .setPositiveButton("Choose keys", (d, w) -> pickFile(a, REQ_KEYS, "Pick your prod.keys"))
-                .setNegativeButton("Cancel", null).show();
+        box.text(CnText.tr(a, KEYS_FIRMWARE_GUIDANCE));
+        PUi.sheet(a, CnText.tr(a, "Firmware and keys"), box)
+                .setPositiveButton(CnText.tr(a, "Choose keys"), (d, w) -> pickFile(a, REQ_KEYS, CnText.isZh(a) ? "请选择 prod.keys" : "Pick your prod.keys"))
+                .setNegativeButton(CnText.tr(a, "Cancel"), null).show();
     }
 
     static void pickFile(Activity a, int request, String title) { pickFile(a, request, title, "*/*"); }
@@ -420,11 +420,11 @@ public final class LibrarySettings {
     static void pickFirmwareSource(Activity a) {   // also the game sheet's and the first-run setup's firmware step
         Sheet.Body box = new Sheet.Body(a);
         AlertDialog[] d = new AlertDialog[1];
-        box.text("Pick the folder your firmware is extracted into, or a firmware .zip (its NCA files flat inside, stored or deflated).");
-        box.text(KEYS_FIRMWARE_GUIDANCE);
-        box.row(new PUi.Setting(a, "📁", "Folder", v -> { d[0].dismiss(); pickFolder(a, REQ_FIRMWARE, "Pick your firmware folder"); }).chevron(a).view);
-        box.row(new PUi.Setting(a, "🗜️", "Zip file", v -> { d[0].dismiss(); pickFile(a, REQ_FIRMWARE_ZIP, "Pick your firmware zip", "application/zip"); }).chevron(a).view);
-        d[0] = PUi.sheet(a, "Firmware", box).setPositiveButton("Cancel", null).show();
+        box.text(CnText.tr(a, "Pick the folder your firmware is extracted into, or a firmware .zip (its NCA files flat inside, stored or deflated)."));
+        box.text(CnText.tr(a, KEYS_FIRMWARE_GUIDANCE));
+        box.row(new PUi.Setting(a, "📁", CnText.tr(a, "Folder"), v -> { d[0].dismiss(); pickFolder(a, REQ_FIRMWARE, CnText.isZh(a) ? "请选择固件文件夹" : "Pick your firmware folder"); }).chevron(a).view);
+        box.row(new PUi.Setting(a, "🗜️", CnText.tr(a, "Zip file"), v -> { d[0].dismiss(); pickFile(a, REQ_FIRMWARE_ZIP, CnText.isZh(a) ? "请选择固件压缩包" : "Pick your firmware zip", "application/zip"); }).chevron(a).view);
+        d[0] = PUi.sheet(a, CnText.tr(a, "Firmware"), box).setPositiveButton(CnText.tr(a, "Cancel"), null).show();
     }
 
     /** As upstream's MainActivity.pickFolder: the system folder picker opened at the shared storage's root */
@@ -497,18 +497,18 @@ public final class LibrarySettings {
      */
     static void askAlarms(Activity a) {
         if (dev.peanuts.build.BuildPipeline.exactAlarms(a)) return;
-        new Sheet(a).setTitle("Allow alarms")
+        new Sheet(a).setTitle(CnText.tr(a, "Allow alarms"))
                 .setMessage("Overnight sets an alarm for " + dev.peanuts.build.BuildQueue.NIGHT_FROM + ":00 so the builds start on time. Allow Alarms & reminders for the app. "
                         + "Without it the app waits in the background, and Android may stop that wait before the night.")
-                .setPositiveButton("Open settings", (d, w) -> {
+                .setPositiveButton(CnText.tr(a, "Open settings"), (d, w) -> {
                     try { a.startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + a.getPackageName()))); }
                     catch (RuntimeException e) { Toasts.makeText(a, "Android has no Alarms & reminders page here", Toast.LENGTH_LONG).show(); }
-                }).setNegativeButton("Later", null).show();
+                }).setNegativeButton(CnText.tr(a, "Later"), null).show();
     }
 
     /** "Allow file access": why, and the button to the app's All files access page */
     static void askAccess(Activity a, String why) {
-        new Sheet(a).setTitle("Allow file access").setMessage(why).setPositiveButton("Open settings", (d, w) -> openAccessSettings(a)).setNegativeButton("Later", null).show();
+        new Sheet(a).setTitle(CnText.tr(a, "Allow file access")).setMessage(why).setPositiveButton(CnText.tr(a, "Open settings"), (d, w) -> openAccessSettings(a)).setNegativeButton(CnText.tr(a, "Later"), null).show();
     }
 
     /** As upstream's MainActivity.openAccessSettings: the app's own All files access page, else the list */
@@ -559,7 +559,7 @@ public final class LibrarySettings {
                 if (!placed) { keysRefused(a, "keys refused by the importer: " + err); return; }
                 SetupPage.keysRejected = false;
                 Haptics.play(a.getWindow().getDecorView(), Haptics.Word.CLICK);
-                Toasts.makeText(a, "Keys loaded", Toast.LENGTH_LONG).show();
+                Toasts.makeText(a, CnText.tr(a, "Keys loaded"), Toast.LENGTH_LONG).show();
                 keysLanded(a);
             });
         }, "peanuts-keys").start();
@@ -752,8 +752,8 @@ public final class LibrarySettings {
                 box.row(row[0].view);
             }
         }
-        d[0] = PUi.sheet(a, "Free up space", box).setPositiveButton("Done", null).show();
+        d[0] = PUi.sheet(a, CnText.tr(a, "Free up space"), box).setPositiveButton(CnText.tr(a, "Done"), null).show();
     }
 
-    static void error(Activity a, String msg) { if (a.isFinishing() || a.isDestroyed()) return; Haptics.play(a.getWindow().getDecorView(), Haptics.Word.REJECT); new Sheet(a).setTitle("Library").setMessage(msg).setPositiveButton("OK", null).show(); }
+    static void error(Activity a, String msg) { if (a.isFinishing() || a.isDestroyed()) return; Haptics.play(a.getWindow().getDecorView(), Haptics.Word.REJECT); new Sheet(a).setTitle(CnText.tr(a, "Library")).setMessage(msg).setPositiveButton(CnText.tr(a, "OK"), null).show(); }
 }
