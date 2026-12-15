@@ -1,26 +1,56 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="not_supported_yet">Not Supported Yet</string> <!-- PEANUTS: the shared library and Prepare label -->
-    <!-- Cheats (a game whose profile has cheat files: Game settings › Game options, its Cheat files sheet, and the in-game panel's General tab; Cheats.java, CheatsUi.java) -->
-    <string name="cheats_title">Cheats</string>
-    <string name="cheats_caution">Cheated values are stored when the game saves.</string>
-    <string name="cheats_on">Cheat list in the in-game panel (General). Cheated values are stored when the game saves</string>
-    <string name="cheats_off">No cheats</string>
-    <string name="cheats_files_title">Cheat files</string>
-    <string name="cheats_files_note">The game\'s own file, and Atmosphère-format files you import for this game\'s build</string>
-    <string name="cheats_shipped">%1$s (comes with the app)</string>
-    <string name="cheats_shipped_missing">The game\'s own file: Prepare again to add it to this game\'s pack</string>
-    <string name="cheats_import_file">Import cheat file…</string>
-    <string name="cheats_export">Export cheats…</string>
-    <string name="cheats_import_zip">Import cheats…</string>
-    <string name="cheats_remove">Remove</string>
-    <string name="cheats_imported">Imported %1$s. Its cheats are listed in the in-game panel from the next start.</string>
-    <string name="cheats_refused">Not imported: %1$s</string>
-    <string name="cheats_zip_done">Imported %1$d cheat files and the cheat switches.</string>
-    <string name="cheats_exported">Cheats exported.</string>
-    <string name="pref_language">Language</string>
-    <string name="lang_system">Follow system</string>
-    <string name="lang_zh_cn">简体中文</string>
-    <string name="lang_en">English</string>
-    <string name="btn_cancel">Cancel</string>
-</resources>
+package dev.peanuts.ui;
+
+import android.content.Context;
+import android.content.res.Configuration;
+import android.os.LocaleList;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+
+public final class LocaleHelper {
+    public static final String LANG_SYSTEM = "";
+    public static final String LANG_ZH_CN = "zh-CN";
+    public static final String LANG_EN = "en";
+
+    private static final String FILE_NAME = "app_lang.txt";
+
+    private LocaleHelper() {}
+
+    public static String getLanguage(Context context) {
+        File f = new File(context.getFilesDir(), FILE_NAME);
+        if (!f.isFile()) return LANG_SYSTEM;
+        try (FileInputStream in = new FileInputStream(f)) {
+            byte[] buf = new byte[32];
+            int n = in.read(buf);
+            return n > 0 ? new String(buf, 0, n, StandardCharsets.UTF_8).trim() : LANG_SYSTEM;
+        } catch (Exception e) {
+            return LANG_SYSTEM;
+        }
+    }
+
+    public static void setLanguage(Context context, String langTag) {
+        File f = new File(context.getFilesDir(), FILE_NAME);
+        if (langTag == null || langTag.isEmpty()) {
+            f.delete();
+            return;
+        }
+        try (FileOutputStream out = new FileOutputStream(f)) {
+            out.write(langTag.getBytes(StandardCharsets.UTF_8));
+        } catch (Exception ignored) {}
+    }
+
+    public static Context wrap(Context base) {
+        String lang = getLanguage(base);
+        if (lang.isEmpty()) return base;
+
+        Locale locale = Locale.forLanguageTag(lang);
+        Locale.setDefault(locale);
+
+        Configuration config = new Configuration(base.getResources().getConfiguration());
+        config.setLocales(new LocaleList(locale));
+        return base.createConfigurationContext(config);
+    }
+}
